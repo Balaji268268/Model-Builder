@@ -27,6 +27,8 @@ Every ML decision the user makes is traceable, validated, and backed by real com
 - [ ] Professional features: concise UI, full pipeline control, raw code access
 - [ ] Dataset upload, validation, and analysis (tabular/CSV)
 - [ ] Model training with baseline selection, complexity gates, and leakage guards
+- [ ] Multi-provider LLM integration with automatic failover (Vertex AI → OpenRouter → NVIDIA → Grok)
+- [ ] LLM-powered conversational intelligence for problem understanding, explanations, and recommendations
 - [ ] Recommendation engine with priority hierarchy and causal chain tracing
 - [ ] Cloud deployment ready
 
@@ -120,6 +122,7 @@ ML tasks execute asynchronously:
 | Plotly for interactive charts | matplotlib for backend generation, Plotly for frontend interactivity. Both static exports and interactive exploration. | — Pending |
 | Tabular-only v1 | scikit-learn covers tabular comprehensively. NLP/CV require different model families, preprocessing, and potentially GPU — defer to v2. | — Pending |
 | Same app, role-based UI | Shared codebase reduces maintenance. Role determines component rendering, explanation depth, and feature access. | — Pending |
+| Multi-provider LLM failover | Vertex AI (primary) → OpenRouter → NVIDIA → Grok. Automatic cascading failover eliminates single-provider dependency. User's existing API keys for all four providers. | — Pending |
 
 ## Evolution
 
