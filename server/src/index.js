@@ -58,7 +58,8 @@ app.get('/api/health', async (req, res) => {
 });
 
 // ─── API Routes (added in later plans) ──────────────
-// auth routes will be mounted at /api/auth
+import authRoutes from './routes/auth.js';
+app.use('/api/auth', authRoutes);
 // project routes will be mounted at /api/projects
 
 // ─── 404 Handler ─────────────────────────────────────
