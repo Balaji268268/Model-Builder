@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-04-29)
 
 | Phase | Name | Status | Plans |
 |-------|------|--------|-------|
-| 1 | Foundation & Authentication | ○ Pending | 0/0 |
+| 1 | Foundation & Authentication | ◐ Planned | 0/3 |
 | 2 | Dataset Management | ○ Pending | 0/0 |
 | 3 | ML Service & Analysis Pipeline | ○ Pending | 0/0 |
 | 4 | Model Training Pipeline | ○ Pending | 0/0 |
