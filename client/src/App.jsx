@@ -1,12 +1,39 @@
+import { useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import useAuthStore from './store/authStore.js';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import SignupPage from './pages/SignupPage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
 
 function App() {
+  const { checkAuth, isLoading } = useAuthStore();
+
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div className="loading-screen">
+        <div className="spinner" />
+      </div>
+    );
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
-      <Route path="/login" element={<div className="loading-screen"><h1 style={{ color: 'var(--text-primary)' }}>Login — Coming in Plan 01-03</h1></div>} />
-      <Route path="/signup" element={<div className="loading-screen"><h1 style={{ color: 'var(--text-primary)' }}>Signup — Coming in Plan 01-03</h1></div>} />
-      <Route path="/dashboard" element={<div className="loading-screen"><h1 style={{ color: 'var(--text-primary)' }}>Dashboard — Coming in Plan 01-03</h1></div>} />
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }

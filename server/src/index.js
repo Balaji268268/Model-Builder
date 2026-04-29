@@ -59,8 +59,11 @@ app.get('/api/health', async (req, res) => {
 
 // ─── API Routes (added in later plans) ──────────────
 import authRoutes from './routes/auth.js';
+import projectRoutes from './routes/projects.js';
+import { authenticate } from './middleware/auth.js';
+
 app.use('/api/auth', authRoutes);
-// project routes will be mounted at /api/projects
+app.use('/api/projects', authenticate, projectRoutes);
 
 // ─── 404 Handler ─────────────────────────────────────
 app.use('/api/*', (req, res) => {
